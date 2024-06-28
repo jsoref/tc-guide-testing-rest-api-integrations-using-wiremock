@@ -26,7 +26,7 @@ class AlbumControllerTestcontainersTests {
 
   @Container
   static WireMockContainer wiremockServer = new WireMockContainer(
-    "wiremock/wiremock:3.3.1"
+    "wiremock/wiremock:3.6.0"
   )
     .withMapping(
       "photos-by-album",

@@ -38,7 +38,7 @@ Once the application is generated, add the *RestAssured* and *WireMock* librarie
 
 [source,groovy,indent=0]
 ----
-include::{codebase}/build.gradle[lines="18..27,32..35"]
+include::{codebase}/build.gradle[lines="18..26,31..34"]
 ----
 
 Assume we are building an application to manage video albums, and we are going to use a 3rd party
@@ -220,7 +220,7 @@ With mapping files based stubbing in place, you can write tests as follows:
 
 [source,java]
 ----
-include::{codebase}/src/test/java/com/testcontainers/demo/AlbumControllerWireMockMappingTests.java[lines="41..52"]
+include::{codebase}/src/test/java/com/testcontainers/demo/AlbumControllerWireMockMappingTests.java[lines="44..56"]
 ----
 
 == Using Testcontainers WireMock Module
@@ -241,7 +241,7 @@ class AlbumControllerTestcontainersTests {
     private Integer port;
 
     @Container
-    static WireMockContainer wiremockServer = new WireMockContainer("wiremock/wiremock:3.3.1")
+    static WireMockContainer wiremockServer = new WireMockContainer("wiremock/wiremock:3.6.0")
             .withMapping("photos-by-album",
                         AlbumControllerTestcontainersTests.class,
                         "mocks-config.json");
